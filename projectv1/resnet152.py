@@ -13,6 +13,8 @@ from torchvision.models.resnet import ResNet152_Weights
 # 定義數據轉換
 transform = transforms.Compose([
     transforms.Resize((300,300)),  # 將圖片調整為指定大小
+    transforms.RandomHorizontalFlip(),  # 隨機水平翻轉
+    transforms.RandomRotation(15),  # 隨機旋轉
     transforms.ToTensor(),  # 將圖片轉換為Tensor
     transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])  # 歸一化
 ])
@@ -48,7 +50,10 @@ class ResNetModel(nn.Module):
         super(ResNetModel, self).__init__()
         self.resnet152 = models.resnet152(weights=ResNet152_Weights.IMAGENET1K_V1)
         num_features = self.resnet152.fc.in_features
-        self.resnet152.fc = nn.Linear(num_features, num_classes)
+        self.resnet152.fc = nn.Sequential(
+            nn.Dropout(0.5),
+            nn.Linear(num_features, num_classes)
+        )
 
     def forward(self, x):
         x = self.resnet152(x)
@@ -114,7 +119,7 @@ def main():
     # 定義損失函數
     criterion = nn.CrossEntropyLoss()
     # 定義優化器
-    optimizer = optim.SGD(model.parameters(), lr=0.009, momentum=0.9)
+    optimizer = optim.SGD(model.parameters(), lr=0.001, momentum=0.9, weight_decay=0.0005)
     # 訓練模型
     train_model(model, criterion, optimizer, train_loader, device)
     # 評估模型
