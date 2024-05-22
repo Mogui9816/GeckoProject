@@ -1,0 +1,23 @@
+{% extends 'side_bar.html' %} {% block style %}
+<link rel="stylesheet" href="../static/css/predict.css" />
+{% endblock %}
+{% block title %}
+<link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
+<title>肥尾守宮影像辨識</title>
+{% endblock %}
+{% block content %}
+
+<body>
+    <h1 >肥尾守宮影像辨識</h1>
+    <form action="/predict" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" accept="image/*">
+        <button type="submit">Upload</button>
+    </form>
+    {% if prediction %}
+    <h2>Prediction: {{ prediction }}</h2>
+    {% endif %}
+    {% if uploaded_image %}
+        <img id=gecko src="{{ uploaded_image }}" alt="Uploaded Image">
+    {% endif %}
+</body>
+{% endblock %}
