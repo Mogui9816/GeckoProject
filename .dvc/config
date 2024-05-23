@@ -1,4 +1,5 @@
 [core]
     remote = storage
+    autostage = true
 ['remote "storage"']
-    url = gdrive://1q7IG5jpzEkxc8lF5wsFlvlZJDlpF2j16
+    url = gdrive://1XJYHpcBF1FSwoxuiKR1IoirkvqVIaJe6
