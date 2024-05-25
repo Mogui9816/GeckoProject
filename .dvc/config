@@ -1,0 +1,6 @@
+[core]
+    autostage = true
+    remote = geckos
+['remote "geckos"']
+    url = gdrive://1DqvWhY-3wYLuYObDZoTvxZnyrWNGqQRm
+    
