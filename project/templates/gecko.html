@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ gecko.Name }} - 品種介紹</title>
+</head>
+<body>
+    <h1>{{ gecko.Name }}</h1>
+    <p>{{ gecko.Description }}</p>
+    {% if images %}
+        {% for image in images %}
+            <img src="{{ image['ImageURL'] }}" alt="{{ gecko.Name }}">
+        {% endfor %}
+    {% else %}
+        <p>沒有可用的圖片。</p>
+    {% endif %}
+</body>

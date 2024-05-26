@@ -1,43 +1,42 @@
 import sqlite3
 
 # 連接到 SQLite 資料庫（如果資料庫不存在，會自動創建）
-conn = sqlite3.connect('breed_recognition.db')
+conn = sqlite3.connect('geckos_recognition.db')
 cursor = conn.cursor()
 
 # 創建 Breeds 表
 cursor.execute('''
-CREATE TABLE IF NOT EXISTS Breeds (
-    BreedID INTEGER PRIMARY KEY AUTOINCREMENT,
+CREATE TABLE IF NOT EXISTS Geckos (
+    GeckoID INTEGER PRIMARY KEY AUTOINCREMENT,
     Name TEXT NOT NULL,
     Description TEXT
 )
 ''')
 
-# 創建 BreedImages 表
+# 創建 GeckosImages 表
 cursor.execute('''
-CREATE TABLE IF NOT EXISTS BreedImages (
+CREATE TABLE IF NOT EXISTS GeckosImages (
     ImageID INTEGER PRIMARY KEY AUTOINCREMENT,
-    BreedID INTEGER,
+    GeckoID INTEGER,
     ImageURL TEXT,
-    FOREIGN KEY (BreedID) REFERENCES Breeds (BreedID)
+    FOREIGN KEY (GeckoID) REFERENCES Geckos (GeckosID)
 )
 ''')
 
-# 插入測試數據到 Breeds 表
+# 插入測試數據到 Geckos 表
 cursor.execute('''
-INSERT INTO Breeds (Name, Description) VALUES
-('拉布拉多犬', '拉布拉多犬是一種性格溫和、活潑且聰明的狗狗，適合作為導盲犬、搜救犬等工作犬。'),
-('波斯貓', '波斯貓擁有長毛和溫柔的性格，深受寵物愛好者的喜愛。')
+INSERT INTO Geckos (Name, Description) VALUES
+('普通肥尾', '肥尾守宮最普通的相貌，分別是深褐色和橘化的體色'),
+('橘白化 amel', '此肥尾守宮由不同色度的橙色、黃色、桃色等暖色調橫斑覆蓋在淺色身體上，隱性基因遺傳。')
 ''')
 
-# 插入測試數據到 BreedImages 表
+# 插入測試數據到 GeckosImages 表
 cursor.execute('''
-INSERT INTO BreedImages (BreedID, ImageURL) VALUES
-(1, '/static/images/labrador1.jpg'),
-(1, '/static/images/labrador2.jpg'),
-(1, '/static/images/labrador3.jpg'),
-(2, '/static/images/persian1.jpg'),
-(2, '/static/images/persian2.jpg')
+INSERT INTO GeckosImages (GeckoID, ImageURL) VALUES
+(1, '/static/image/geckos/normal.jpeg'),
+(1, '/static/image/geckos/normal_strip.jpg'),
+(2, '/static/image/geckos/orangewhite.jpg'),
+(2, '/static/image/geckos/orangewhite_strip.jpg')
 ''')
 
 # 保存更改並關閉連接
