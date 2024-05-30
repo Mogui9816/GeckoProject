@@ -45,6 +45,6 @@ def main():
     class_to_idx = dataset.class_to_idx
     idx_to_class = dataset.idx_to_class
 
-    print(idx_to_class,class_to_idx)
+    print(idx_to_class)
 if __name__ == '__main__':
     main()

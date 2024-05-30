@@ -1,17 +1,25 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-    <meta charset="UTF-8">
-    <title>{{ gecko.Name }} - 品種介紹</title>
-</head>
-<body>
-    <h1>{{ gecko.Name }}</h1>
-    <p>{{ gecko.Description }}</p>
-    {% if images %}
+{% extends 'side_bar.html' %} 
+{% block style %}
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+{% endblock %}
+{% block title %}
+<title>{{ gecko.Name }} - 品種介紹</title>
+<link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
+<title>肥尾守宮影像辨識</title>
+{% endblock %}
+{% block content %}
+    <h1 class="text-center my-4 text-primary text-shadow">{{ gecko.Name }}</h1>
+    <p class="my-4 border p-3 text-center">{{ gecko.Description }}</p>
+    <p class="my-4 border p-3 text-center">下為圖片範例</p>
+        {% if images %}
         {% for image in images %}
-            <img src="{{ image['ImageURL'] }}" alt="{{ gecko.Name }}">
+            <div class="d-flex justify-content-center">
+            <img class="img-fluid rounded mb-4 shadow" src="{{ image['ImageURL'] }}" alt="{{ gecko.Name }}" style="max-width: 500px;">
+            </div>
         {% endfor %}
-    {% else %}
-        <p>沒有可用的圖片。</p>
-    {% endif %}
-</body>
+        {% else %}
+        <div class="alert alert-info my-4" role="alert">
+            沒有可用的圖片。
+        </div>
+        {% endif %}
+{% endblock %}

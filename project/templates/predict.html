@@ -1,4 +1,6 @@
-{% extends 'side_bar.html' %} {% block style %}
+{% extends 'side_bar.html' %} 
+{% block style %}
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
 <link rel="stylesheet" href="../static/css/predict.css" />
 {% endblock %}
 {% block title %}
@@ -7,17 +9,55 @@
 {% endblock %}
 {% block content %}
 
-<body>
-    <h1 >肥尾守宮影像辨識</h1>
-    <form action="/predict" method="post" enctype="multipart/form-data">
-        <input type="file" name="file" accept="image/*">
-        <button type="submit">Upload</button>
-    </form>
-    {% if prediction %}
-    <h2>Prediction: {{ prediction }}</h2>
-    {% endif %}
-    {% if uploaded_image %}
-        <img id=gecko src="{{ uploaded_image }}" alt="Uploaded Image">
-    {% endif %}
+<body class="bg-light">
+    <div class="container py-5">
+        <h1 class="text-center mb-4">肥尾守宮影像辨識</h1>
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="card shadow">
+                    <div class="card-body p-5">
+                        <form action="/predict" method="post" enctype="multipart/form-data">
+                            <div class="form-group">
+                                <input type="file" name="file" accept="image/*" class="form-control-file" id="imageUpload">
+                            </div>
+                            <button type="submit" class="btn btn-primary">開始辨識</button>
+                        </form>
+                        <img id="imagePreview" src="" alt="你的守宮" />
+                        {% if prediction %}
+                            <div class="mt-4">
+                                <h2>預測結果為： {{ prediction }}</h2>
+                            </div>
+                            {% else %}
+                            <div class="mt-4" style="display: none;">
+                                <h2>預測結果為： {{ prediction }}</h2>
+                            </div>
+                            {% endif %}
+                        {% if uploaded_image %}
+                        <div class="mt-4">
+                            <img id="gecko" src="{{ uploaded_image }}" alt="Uploaded Image" class="img-fluid">
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+    function readURL(input) {
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+            
+            reader.onload = function (e) {
+                $('#imagePreview').attr('src', e.target.result);
+            }
+            
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+    
+    $("#imageUpload").change(function(){
+        readURL(this);
+    });
+    </script>
 </body>
 {% endblock %}

@@ -1,7 +1,7 @@
 from flask import Flask, request,session , url_for, redirect, make_response, render_template,jsonify ,g
 import torch
 from torchvision.transforms import transforms
-from resnet152 import ResNetModel
+from models.resnet152 import ResNetModel
 from PIL import Image
 import sqlite3
 
@@ -14,7 +14,7 @@ app.config['SECRET_KEY'] = 'Mogui'
 app.config["TEMPLATES_AUTO_RELOAD"] = True
 
 # 載入模型
-model = ResNetModel(num_classes=41)
+model = ResNetModel(num_classes=39)
 model.load_state_dict(torch.load('model.pth'))
 model.eval()
 
@@ -68,7 +68,7 @@ def index():
 
 @app.route("/predict", methods=['GET','POST'])
 def predict():
-    class_name = {0: 'zero_strip', 1: 'offwhite_oreo_strip', 2: 'orangewhite_strip', 3: 'caramel_strip', 4: 'offwhite_noline_strip', 5: 'oreo_noline_strip', 6: 'offwhite_orangewhite_strip', 7: 'oreo_orangewhite_snow', 8: 'offwhite_strip', 9: 'camaremel_snow_strip', 10: 'orangewhite_zulu_strip', 11: 'normal_strip', 12: 'noline_strip', 13: 'oreo_strip', 14: 'oreo_noline_ghost_strip', 15: 'oreo_orangewhite_noline', 16: 'offwhite_oreo', 17: 'camamel_zulu', 18: 'caramel_snow', 19: 'orangewhite', 20: 'offwhite_orangewhite', 21: 'offwhite_zulu', 22: 'offwhite_orange_snow', 23: 'oreo', 24: 'offwhite_oreo_noline_ghost', 25: 'offwhite_camaremel_zulu', 26: 'orangewhite_zulu', 27: 'noline', 28: 'offwhite_oreo_noline', 29: 'normal', 30: 'offwhite_camaremel_snow', 31: 'offwhite_noline', 32: 'whiteout_camaremel_snow_zulu', 33: 'whiteout', 34: 'offwhite_zulu_ghost', 35: 'oreo_noline', 36: 'oreo_zulu', 37: 'oreo_noline_ghost', 38: 'zulu', 39: 'caramel_aibino', 40: 'orangewhite_noline'}
+    class_name = {0: 'zero_strip', 1: 'WO_amel_strip', 2: 'oreo_amel_snow', 3: 'WO_patternless_strip', 4: 'patternless_strip', 5: 'caramel_strip', 6: 'oreo_patternless_strip', 7: 'oreo_amel_patternless', 8: 'amel_strip', 9: 'caramel_snow_strip', 10: 'oreo_patternless_ghost_strip', 11: 'zulu_strip', 12: 'amel_zulu_strip', 13: 'oreo_zulu_strip', 14: 'normal_strip', 15: 'oreo_strip', 16: 'WO_oreo_strip', 17: 'WO_strip', 18: 'patternless', 19: 'caramel', 20: 'oreo', 21: 'amel', 22: 'WO_oreo', 23: 'WO_zulu_ghost', 24: 'normal', 25: 'WO_oreo_patternless_ghost', 26: 'WO', 27: 'WO_oreo_patternless', 28: 'oreo_patternless_ghost', 29: 'caramel_zulu', 30: 'WO_caramel', 31: 'WO_patternless', 32: 'oreo_zulu', 33: 'oreo_patternless', 34: 'amel_patternless', 35: 'WO_zulu', 36: 'amel_zulu', 37: 'zulu', 38: 'WO_amel'}
     if request.method == 'POST':
         if 'file' not in request.files:
             return render_template('predict.html', prediction='No file part')

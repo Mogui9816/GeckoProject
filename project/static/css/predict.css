@@ -9,3 +9,13 @@ img#gecko{
     margin-right: auto;
     width: 100%;
 }
+
+#imagePreview, #gecko {
+        max-width: 100%;
+        max-height: 500px;
+}
+
+img[src=""] {
+    display: none;
+}
+
