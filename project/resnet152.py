@@ -25,11 +25,14 @@ class HierarchicalImageFolder(Dataset):
         self.transform = transform
         self.samples = []
         self.class_to_idx = {}
+        self.idx_to_class = {}  # 新增的字典
 
         for major_class in os.listdir(root_dir):
             for minor_class in os.listdir(os.path.join(root_dir, major_class)):
                 if minor_class not in self.class_to_idx:
-                    self.class_to_idx[minor_class] = len(self.class_to_idx)
+                    idx = len(self.class_to_idx)
+                    self.class_to_idx[minor_class] = idx
+                    self.idx_to_class[idx] = minor_class  # 新增的映射
                 for image_file in os.listdir(os.path.join(root_dir, major_class, minor_class)):
                     self.samples.append((os.path.join(root_dir, major_class, minor_class, image_file), self.class_to_idx[minor_class]))
 
@@ -124,6 +127,7 @@ def main():
     train_model(model, criterion, optimizer, train_loader, device)
     # 評估模型
     evaluate_model(model, test_loader, device)
+    torch.save(model.state_dict(), 'model.pth')  # 保存模型參數
 
 if __name__ == "__main__":
     main()  # 運行主函數 
